@@ -18,6 +18,8 @@ UNRELEASED
   * FIXED: Mismatched HTML tags in the web page
   * FIXED: Received ARP, IPv4, UDP, TCP and DHCP frames are now length-checked
     before parsing; the DHCP option parser could read beyond the received frame
+  * FIXED: NETWORK_CONNECTION notification sent with byte-swapped wValue and
+    wIndex fields
 
   * Changes to dependencies:
 

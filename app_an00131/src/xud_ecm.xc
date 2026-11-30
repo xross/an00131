@@ -352,8 +352,6 @@ void CdcEcmEndpointsHandler(chanend c_epint_in, chanend c_epbulk_out, chanend c_
 
     /* XUD will NAK if the endpoint is not ready to communicate with XUD */
 
-    /* TODO: Interrupt endpoint to report network state (if required) */
-
     /* Initialize the Queues and Buffers */
     qInit(toHostQ);
     qInit(toDevQ);
@@ -364,12 +362,13 @@ void CdcEcmEndpointsHandler(chanend c_epint_in, chanend c_epbulk_out, chanend c_
     outLen = 0;
     XUD_SetReady_Out(epbulk_out, (packetBuffer[outBufId], unsigned char[])); // Re-interpret int buffer to char buffer
 
+    /* Report the network link as connected. USB fields are little-endian */
     unsigned char ack_connected[8] = {
         0xA1,
         NETWORK_CONNECTION,
-        0, 1, // wValue int16 "Connected: yes"
-        0, 1, // wIndex int16 "Interface: 1"
-        0, 0, // wLength int16 "No data"
+        1, 0, // wValue: 1 = connected
+        0, 0, // wIndex: interface 0, the communications interface
+        0, 0, // wLength: no data
     };
     XUD_SetReady_In(epint_in, ack_connected, 8);
 
