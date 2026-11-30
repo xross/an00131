@@ -537,9 +537,10 @@ refreshed to see a change.
 
     The simple TCP implementation in this example sends each HTTP response as a single TCP
     segment, so the complete response, including the HTTP header, must fit in one Ethernet frame
-    (1460 bytes of TCP payload). The page in this example is just under this limit. A larger or
-    more interactive page requires a full TCP/IP stack, such as the XMOS TCP/IP library
-    (``lib_xtcp``).
+    (1460 bytes of TCP payload). ``buildPage()`` reserves room for the HTTP header and, if the page
+    does not fit, ``sendPage()`` returns an HTTP 500 error rather than a truncated page. With every
+    counter at its maximum value the response is 1314 bytes. A larger or more interactive page
+    requires a full TCP/IP stack, such as the XMOS TCP/IP library (``lib_xtcp``).
 
 |newpage|
 
