@@ -42,12 +42,6 @@ Development repo
 
 * `an00131 <https://www.github.com/xmosnotes/an00131>`_ (https://www.github.com/xmosnotes/an00131)
 
-**************
-Required tools
-**************
-
-* XMOS XTC Tools: 15.3.1
-
 ************************
 Host system requirements
 ************************
@@ -57,6 +51,12 @@ installed. Windows does not include a CDC-ECM class driver; a third party driver
 for the device to appear as a network interface. The demo is viewed in a web browser. Name
 resolution requires mDNS support on the host; use the device IP address (169.254.85.85) if
 ``xmos-cdc.local`` is unavailable.
+
+**************
+Required tools
+**************
+
+* XMOS XTC Tools: 15.3.1
 
 *********************************
 Required libraries (dependencies)
