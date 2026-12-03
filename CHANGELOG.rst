@@ -20,6 +20,8 @@ UNRELEASED
     before parsing; the DHCP option parser could read beyond the received frame
   * FIXED: NETWORK_CONNECTION notification sent with byte-swapped wValue and
     wIndex fields
+  * FIXED: mDNS responses sent with an IP TTL of 1 instead of 255, and with an
+    NSEC record whose next domain name was not the record's own name
 
   * Changes to dependencies:
 
